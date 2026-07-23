@@ -708,3 +708,66 @@ body{min-width:320px}
 .back-to-top{position:fixed;z-index:60;right:24px;bottom:24px;width:52px;height:52px;border:1px solid rgba(251,247,238,.25);border-radius:50%;background:var(--wood);color:var(--cream);font:900 24px/1 Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 20px 55px rgba(38,26,17,.3);opacity:0;visibility:hidden;transform:translateY(16px);transition:.3s ease}.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 .contact-list{display:grid;gap:14px}.contact-item{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;align-items:center;padding:20px;border:1px solid rgba(251,247,238,.16);border-radius:22px;background:rgba(251,247,238,.08);color:var(--cream)}.contact-icon{grid-row:1/3;display:grid;place-items:center;min-width:72px;padding:10px;border-radius:999px;background:rgba(251,247,238,.12);font-size:13px;font-weight:900}.contact-item strong{font-size:18px}.contact-item small{color:rgba(251,247,238,.7);line-height:1.7}
 @media(max-width:560px){.back-to-top{right:14px;bottom:14px;width:46px;height:46px}.contact-item{grid-template-columns:1fr}.contact-icon{grid-row:auto;width:max-content}.whatsapp{left:14px}}
+/* ===== إصلاح البانر وزر الرجوع للأعلى ===== */
+
+/* البانر يبقى في بداية الصفحة ولا يتحرك مع النزول */
+header.nav,
+.nav {
+  position: absolute !important;
+  top: 16px !important;
+  right: 50% !important;
+  transform: translateX(50%) !important;
+}
+
+/* زر الرجوع للأعلى */
+#backToTop {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  z-index: 999999 !important;
+
+  width: 54px !important;
+  height: 54px !important;
+  display: grid !important;
+  place-items: center !important;
+
+  border: 1px solid rgba(255,255,255,.35) !important;
+  border-radius: 50% !important;
+  background: #4c2b11 !important;
+  color: #fbf7ee !important;
+
+  font: 900 27px/1 Arial, sans-serif !important;
+  box-shadow: 0 16px 45px rgba(0,0,0,.35) !important;
+  cursor: pointer !important;
+
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(15px) !important;
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease,
+    visibility .25s ease !important;
+}
+
+#backToTop.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+@media (max-width: 560px) {
+  header.nav,
+  .nav {
+    top: 7px !important;
+  }
+
+  #backToTop {
+    right: 14px !important;
+    bottom: 14px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
