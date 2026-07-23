@@ -1,16 +1,139 @@
+```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Bassam Sabatin Woodworks | نجارة فاخرة وتصميم داخلي</title>
-  <meta name="description" content="Bassam Sabatin Woodworks — نجارة فاخرة، تصميم داخلي، مطابخ حسب الطلب، خزائن، أبواب وأثاث تفصيل بتنفيذ دقيق وخامات راقية." />
+
+  <meta
+    name="description"
+    content="Bassam Sabatin Woodworks — نجارة فاخرة، تصميم داخلي، مطابخ حسب الطلب، خزائن، أبواب وأثاث تفصيل بتنفيذ دقيق وخامات راقية."
+  />
+
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Bassam Sabatin Woodworks" />
-  <meta property="og:description" content="Luxury Woodworks / Interior Craftsmanship" />
+  <meta
+    property="og:description"
+    content="Luxury Woodworks / Interior Craftsmanship"
+  />
   <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="styles.css?v=20260723-1" />
+
+  <!-- تغيير الرقم يجبر Cloudflare والمتصفح على تحميل CSS الجديد -->
+  <link rel="stylesheet" href="styles.css?v=20260723-4" />
+
+  <style>
+    /*
+     * البانر موجود في أعلى الصفحة فقط.
+     * لا يبقى مثبتًا عند النزول.
+     */
+    html body header.nav,
+    html body .nav {
+      position: absolute !important;
+      top: 16px !important;
+      right: 50% !important;
+      left: auto !important;
+      bottom: auto !important;
+      width: min(1180px, calc(100% - 32px)) !important;
+      transform: translateX(50%) !important;
+      z-index: 1000 !important;
+    }
+
+    /* زر الرجوع إلى أعلى الصفحة */
+    html body #backToTop {
+      position: fixed !important;
+      right: 24px !important;
+      left: auto !important;
+      bottom: 24px !important;
+      top: auto !important;
+      z-index: 999999 !important;
+
+      width: 52px !important;
+      height: 52px !important;
+      min-width: 52px !important;
+      min-height: 52px !important;
+
+      display: grid !important;
+      place-items: center !important;
+
+      margin: 0 !important;
+      padding: 0 0 4px !important;
+
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 50% !important;
+
+      background: #4c2b11 !important;
+      color: #ffffff !important;
+
+      font-family: Arial, sans-serif !important;
+      font-size: 27px !important;
+      font-weight: 700 !important;
+      line-height: 1 !important;
+      text-align: center !important;
+
+      cursor: pointer !important;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.38) !important;
+
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(15px) !important;
+
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease !important;
+    }
+
+    html body #backToTop.visible {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateY(0) !important;
+    }
+
+    html body #backToTop:hover {
+      background: #68401f !important;
+    }
+
+    html body #backToTop:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.75) !important;
+      outline-offset: 4px !important;
+    }
+
+    @media (max-width: 560px) {
+      html body header.nav,
+      html body .nav {
+        top: 7px !important;
+        width: calc(100% - 14px) !important;
+      }
+
+      html body #backToTop {
+        right: 14px !important;
+        bottom: 14px !important;
+
+        width: 47px !important;
+        height: 47px !important;
+        min-width: 47px !important;
+        min-height: 47px !important;
+
+        font-size: 24px !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      html body #backToTop {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <div id="loader" class="loader" aria-label="Loading">
     <div class="loader-mark">
@@ -25,8 +148,16 @@
   <canvas id="sawdust" aria-hidden="true"></canvas>
 
   <header class="nav">
-    <a class="brand lift" href="index.html#home" aria-label="Bassam Sabatin Woodworks">
-      <img class="brand-logo" src="assets/logo.png" alt="Bassam Sabatin For Woodworks">
+    <a
+      class="brand lift"
+      href="index.html#home"
+      aria-label="Bassam Sabatin Woodworks"
+    >
+      <img
+        class="brand-logo"
+        src="assets/logo.png"
+        alt="Bassam Sabatin For Woodworks"
+      />
     </a>
 
     <nav>
@@ -43,7 +174,15 @@
 
   <main>
     <section id="home" class="hero">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/projects/project-1.png">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/projects/project-1.png"
+      >
         <source src="assets/media/hero-wood.mp4" type="video/mp4" />
       </video>
 
@@ -51,9 +190,21 @@
       <div class="hero-shade"></div>
 
       <div class="hero-content reveal">
-        <p class="eyebrow">Luxury Woodworks / Interior Craftsmanship</p>
-        <h1>النجارة مش بس شغل إيدين<br><span>تصميم بعقل قبل التنفيذ</span><br>تنفيذ لآخر مسمار</h1>
-        <p class="lead">نجارة داخلية تُبنى على القياس، الخامة، والإحساس الهادئ بالفخامة.</p>
+        <p class="eyebrow">
+          Luxury Woodworks / Interior Craftsmanship
+        </p>
+
+        <h1>
+          النجارة مش بس شغل إيدين
+          <br />
+          <span>تصميم بعقل قبل التنفيذ</span>
+          <br />
+          تنفيذ لآخر مسمار
+        </h1>
+
+        <p class="lead">
+          نجارة داخلية تُبنى على القياس، الخامة، والإحساس الهادئ بالفخامة.
+        </p>
 
         <div class="hero-actions">
           <a class="btn lift" href="#contact">ابدأ مشروعك</a>
@@ -66,14 +217,17 @@
           <strong>تصميم مخصص</strong>
           <span>حسب احتياجك</span>
         </div>
+
         <div>
           <strong>خامات فاخرة</strong>
           <span>مختارة بعناية</span>
         </div>
+
         <div>
           <strong>دقة في التنفيذ</strong>
           <span>لأدق التفاصيل</span>
         </div>
+
         <div>
           <strong>التزام بالوقت</strong>
           <span>وجدول واضح</span>
@@ -86,12 +240,23 @@
         <div class="panel reveal lift">
           <p class="eyebrow">من نحن</p>
           <h2>ورشة راقية تبدأ بالفكرة قبل المنشار.</h2>
-          <p class="lead small">نصمم الخشب كجزء من هوية المكان، لا كقطعة منفصلة عنه.</p>
+
+          <p class="lead small">
+            نصمم الخشب كجزء من هوية المكان، لا كقطعة منفصلة عنه.
+          </p>
         </div>
 
         <div class="copy reveal">
-          <p>Bassam Sabatin Woodworks براند نجارة وتصميم داخلي يوازن بين الذوق، الدقة، والخبرة العملية. قبل التنفيذ نقرأ المساحة، الإضاءة، الحركة اليومية، وشخصية العميل.</p>
-          <p>الفخامة عندنا ليست زحمة تفاصيل؛ هي قياس صحيح، خامة محترمة، حواف نظيفة، وتركيب لا يترك صدفة.</p>
+          <p>
+            Bassam Sabatin Woodworks براند نجارة وتصميم داخلي يوازن بين
+            الذوق، الدقة، والخبرة العملية. قبل التنفيذ نقرأ المساحة،
+            الإضاءة، الحركة اليومية، وشخصية العميل.
+          </p>
+
+          <p>
+            الفخامة عندنا ليست زحمة تفاصيل؛ هي قياس صحيح، خامة محترمة،
+            حواف نظيفة، وتركيب لا يترك صدفة.
+          </p>
 
           <div class="stats">
             <b class="lift">تصميم</b>
@@ -131,18 +296,35 @@
         <div class="reveal">
           <p class="eyebrow">Before / After</p>
           <h2>من المخطط إلى الحضور الحقيقي.</h2>
-          <p class="lead small">اسحب المؤشر وشاهد التحول من فكرة أولية إلى نتيجة نهائية.</p>
+
+          <p class="lead small">
+            اسحب المؤشر وشاهد التحول من فكرة أولية إلى نتيجة نهائية.
+          </p>
         </div>
 
         <div class="ba reveal lift" id="ba">
-          <img src="assets/projects/after.png" alt="النتيجة النهائية" />
+          <img
+            src="assets/projects/after.png"
+            alt="النتيجة النهائية"
+          />
 
           <div class="before" id="beforeLayer">
-            <img src="assets/projects/before.png" alt="قبل التنفيذ" />
+            <img
+              src="assets/projects/before.png"
+              alt="قبل التنفيذ"
+            />
           </div>
 
           <div class="ba-handle"></div>
-          <input id="baRange" type="range" min="0" max="100" value="50" aria-label="Before after slider" />
+
+          <input
+            id="baRange"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Before after slider"
+          />
         </div>
       </div>
     </section>
@@ -155,12 +337,35 @@
         </div>
 
         <ol class="timeline">
-          <li class="reveal lift"><span>01</span>استشارة</li>
-          <li class="reveal lift"><span>02</span>قياسات</li>
-          <li class="reveal lift"><span>03</span>تصميم</li>
-          <li class="reveal lift"><span>04</span>اختيار الخامات</li>
-          <li class="reveal lift"><span>05</span>تنفيذ</li>
-          <li class="reveal lift"><span>06</span>تركيب وتسليم</li>
+          <li class="reveal lift">
+            <span>01</span>
+            استشارة
+          </li>
+
+          <li class="reveal lift">
+            <span>02</span>
+            قياسات
+          </li>
+
+          <li class="reveal lift">
+            <span>03</span>
+            تصميم
+          </li>
+
+          <li class="reveal lift">
+            <span>04</span>
+            اختيار الخامات
+          </li>
+
+          <li class="reveal lift">
+            <span>05</span>
+            تنفيذ
+          </li>
+
+          <li class="reveal lift">
+            <span>06</span>
+            تركيب وتسليم
+          </li>
         </ol>
       </div>
     </section>
@@ -180,23 +385,138 @@
       <div class="container two">
         <div class="reveal">
           <p class="eyebrow">ابدأ مشروعك</p>
-          <h2>احكِ لنا عن المساحة، ونحوّلها لخطة تنفيذ واضحة.</h2>
-          <p class="lead small">أرسل صورًا أو مراجع أو وصفًا بسيطًا، وسنرتب التفاصيل خطوة بخطوة.</p>
-          <a class="btn ghost lift" href="https://wa.me/962798234541" target="_blank" rel="noreferrer">تواصل عبر واتساب</a>
+
+          <h2>
+            احكِ لنا عن المساحة، ونحوّلها لخطة تنفيذ واضحة.
+          </h2>
+
+          <p class="lead small">
+            أرسل صورًا أو مراجع أو وصفًا بسيطًا، وسنرتب التفاصيل خطوة بخطوة.
+          </p>
+
+          <a
+            class="btn ghost lift"
+            href="https://wa.me/962798234541"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            تواصل عبر واتساب
+          </a>
         </div>
 
         <div class="contact-list reveal" aria-label="قائمة التواصل">
-          <a class="contact-item lift" data-contact="whatsapp" href="https://wa.me/962798234541" target="_blank" rel="noopener noreferrer"><span class="contact-icon">واتساب</span><strong>راسلنا مباشرة</strong><small>استجابة سريعة لمناقشة مشروعك</small></a>
-          <a class="contact-item lift" data-contact="phone" href="tel:+962798234541"><span class="contact-icon">اتصال</span><strong>+962 79 823 4541</strong><small>للاستفسارات وحجز موعد</small></a>
-          <a class="contact-item lift" data-contact="location" href="https://www.google.com/maps/search/?api=1&query=Amman%2C%20Jordan" target="_blank" rel="noopener noreferrer"><span class="contact-icon">الموقع</span><strong>عمّان، الأردن</strong><small>اضغط لفتح الموقع على الخريطة</small></a>
+          <a
+            class="contact-item lift"
+            data-contact="whatsapp"
+            href="https://wa.me/962798234541"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="contact-icon">واتساب</span>
+            <strong>راسلنا مباشرة</strong>
+            <small>استجابة سريعة لمناقشة مشروعك</small>
+          </a>
+
+          <a
+            class="contact-item lift"
+            data-contact="phone"
+            href="tel:+962798234541"
+          >
+            <span class="contact-icon">اتصال</span>
+            <strong dir="ltr">+962 79 823 4541</strong>
+            <small>للاستفسارات وحجز موعد</small>
+          </a>
+
+          <a
+            class="contact-item lift"
+            data-contact="location"
+            href="https://www.google.com/maps/search/?api=1&query=Amman%2C%20Jordan"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="contact-icon">الموقع</span>
+            <strong>عمّان، الأردن</strong>
+            <small>اضغط لفتح الموقع على الخريطة</small>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <button id="backToTop" class="back-to-top" type="button" aria-label="الرجوع إلى أعلى الصفحة">↑</button>
-  <a class="whatsapp lift" href="https://wa.me/962798234541" target="_blank" rel="noopener noreferrer">واتساب</a>
+  <button
+    id="backToTop"
+    class="back-to-top"
+    type="button"
+    aria-label="الرجوع إلى أعلى الصفحة"
+    title="الرجوع إلى الأعلى"
+  >
+    ↑
+  </button>
 
-  <script type="module" src="script.js"></script>
+  <a
+    class="whatsapp lift"
+    href="https://wa.me/962798234541"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    واتساب
+  </a>
+
+  <!-- تغيير الرقم يجبر Cloudflare والمتصفح على تحميل JavaScript الجديد -->
+  <script type="module" src="script.js?v=20260723-4"></script>
+
+  <!-- تشغيل مستقل للزر حتى لو تعطل script.js أو تأخر Supabase -->
+  <script>
+    (function () {
+      "use strict";
+
+      function initializeBackToTop() {
+        var button = document.getElementById("backToTop");
+
+        if (!button || button.dataset.initialized === "true") {
+          return;
+        }
+
+        button.dataset.initialized = "true";
+
+        function updateButtonVisibility() {
+          if (window.scrollY >= 250) {
+            button.classList.add("visible");
+          } else {
+            button.classList.remove("visible");
+          }
+        }
+
+        window.addEventListener("scroll", updateButtonVisibility, {
+          passive: true
+        });
+
+        button.addEventListener("click", function () {
+          var reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+
+          window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: reduceMotion ? "auto" : "smooth"
+          });
+        });
+
+        updateButtonVisibility();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener(
+          "DOMContentLoaded",
+          initializeBackToTop,
+          { once: true }
+        );
+      } else {
+        initializeBackToTop();
+      }
+    })();
+  </script>
 </body>
 </html>
+```
